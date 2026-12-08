@@ -20,6 +20,6 @@ const TEMPLATE_EMBEDED = Fs.readFileSync("./src/embeded.js", "utf-8")
 // Create the dist files
 var lastStr = "";
 Fs.writeFileSync("./dist/me-markdown.standalone.js",  lastStr = Barbe(TEMPLATE_EMBEDED, ["{{{", "}}}"], MUSTACHE_DATA));
-Fs.writeFileSync("./dist/me-markdown.standalone.min.js", UglifyJS.minify(lastStr, { fromString: true }).code);
+Fs.writeFileSync("./dist/me-markdown.standalone.min.js", UglifyJS.minify(lastStr).code);
 Fs.writeFileSync("./dist/me-markdown.no-deps.js", lastStr = Barbe(TEMPLATE_NO_DEPS, ["{{{", "}}}"], MUSTACHE_DATA));
-Fs.writeFileSync("./dist/me-markdown.no-deps.min.js", UglifyJS.minify(lastStr, { fromString: true }).code);
+Fs.writeFileSync("./dist/me-markdown.no-deps.min.js", UglifyJS.minify(lastStr).code);
